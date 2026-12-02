@@ -62,6 +62,16 @@
   .chip { padding: 40px 30px; font-size: 32px; font-weight: 800; line-height: 1.25; min-height: 220px; }
   .chip span { display: block; font-size: 22px; font-weight: 500; color: var(--muted); margin-top: 14px; line-height: 1.4; }
   .honest { position: absolute; left: 80px; right: 80px; bottom: 90px; font-size: 34px; color: var(--teal); font-weight: 700; }
+  .flow { position: absolute; left: 80px; right: 80px; top: 380px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px; }
+  .step { position: relative; padding: 34px 30px; min-height: 470px; display: flex; flex-direction: column; gap: 16px; }
+  .step:not(:last-child)::after { content: "→"; position: absolute; right: -30px; top: 50%; transform: translateY(-50%);
+    font-size: 34px; color: var(--teal); font-weight: 800; }
+  .step .n { width: 48px; height: 48px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 800;
+    font-size: 24px; display: flex; align-items: center; justify-content: center; }
+  .step .part { font-size: 34px; font-weight: 800; }
+  .step .refs { font-size: 22px; font-weight: 700; color: #24613f; background: var(--mint); border-radius: 12px; padding: 10px 14px; line-height: 1.45; }
+  .step p { font-size: 25px; line-height: 1.42; color: #34404a; }
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 80px; font-size: 28px; color: var(--teal); font-weight: 700; }
   /* controls */
   .nav { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 5; opacity: 0; transition: opacity .3s; }
   body.moving .nav { opacity: .6; }
@@ -83,24 +93,11 @@
 <body>
 <div class="stage" id="stage">
 
-  <!-- 1 · cover -->
-  <section class="slide" data-notes="Intro: we studied products, games and open-source projects before building. Next slides = what we learned from each.">
-    <div class="brand">Anything2Game</div>
-    <div class="card" style="position:absolute;left:80px;top:300px;width:1000px;padding:60px 64px;">
-      <div class="eyebrow">Related work</div>
-      <h1>What we learned<br>from others</h1>
-      <div class="rule"></div>
-      <div class="sub">Products, games and open-source projects we studied,<br>and what each one changed in our design.</div>
-    </div>
-    <img class="mascot" src="mochi.png" alt="" style="left:1300px;top:400px;width:260px">
-    <img class="mascot" src="kumo.png" alt="" style="left:1560px;top:470px;width:230px">
-  </section>
-
   <!-- 2 · map -->
-  <section class="slide" data-notes="Two questions: whose material is it, and do you watch or play? Most tools are cards/quizzes or watching. Duolingo/Brilliant play, but on a fixed course. We aim top-right.">
+  <section class="slide" data-notes="Opening line: before building we looked at products, games and open-source projects. Two questions: whose material is it, and do you watch or play? Most tools are cards/quizzes or watching. Duolingo/Brilliant play, but on a fixed course. We aim top-right.">
     <div class="brand">Anything2Game</div>
     <div class="head" style="top:180px">
-      <div class="eyebrow">Where others sit</div>
+      <div class="eyebrow">Related work · where others sit</div>
       <h2>Two questions: whose material, and do you play?</h2>
     </div>
     <div class="map">
@@ -109,9 +106,11 @@
       <div class="lbl" style="left:50%;bottom:-6px;transform:translate(-50%,100%)">You watch, read or flip cards</div>
       <div class="lbl" style="left:-6px;top:50%;transform:translate(0,-140%)">Fixed course or a typed topic</div>
       <div class="lbl" style="right:-6px;top:50%;transform:translate(0,-140%)">Your own reading</div>
-      <div class="dotp" style="left:14%;top:20%">Duolingo<small>fixed course</small></div>
-      <div class="dotp" style="left:32%;top:31%">Brilliant<small>hand-made lessons</small></div>
+      <div class="dotp" style="left:13%;top:14%">Duolingo<small>fixed course</small></div>
+      <div class="dotp" style="left:15%;top:34%">Brilliant<small>hand-made lessons</small></div>
       <div class="dotp" style="left:40%;top:13%">ahafrog<small>game from a topic</small></div>
+      <div class="dotp" style="left:39%;top:34%">EDGameClaw<small>open source: topic → web game</small></div>
+      <div class="dotp" style="left:25%;top:82%">vibe-knowledge · film<small>open source: short knowledge videos</small></div>
       <div class="dotp star" style="left:79%;top:20%">★ Anything2Game<small>your paper, played</small></div>
       <div class="dotp" style="left:88%;top:60%">NotebookLM<small>sources, cited answers</small></div>
       <div class="dotp" style="left:82%;top:92%">Paper2Galgame<small>a story you watch</small></div>
@@ -124,93 +123,29 @@
     </div>
   </section>
 
-  <!-- 3 · your own material -->
-  <section class="slide" data-notes="NotebookLM → citations; Paper2Galgame → character explains, we added practice + pages; ahafrog → real mechanics not quizzes, but we ground it in a source.">
+  <!-- 2 · what shaped each part -->
+  <section class="slide" data-notes="Grouped by the part of OUR app each one shaped, in the order a student meets them. One lesson each; the differences are on the last slide.">
     <div class="brand">Anything2Game</div>
     <div class="head">
-      <div class="eyebrow">Learning from your own material</div>
-      <h2>Tools that turn a document into something</h2>
+      <div class="eyebrow">What we learned</div>
+      <h2>Each part of the app borrows one lesson</h2>
     </div>
-    <div class="grid g3">
-      <div class="card item">
-        <div class="kind">Google · now Gemini Notebook</div><h3>NotebookLM</h3>
-        <div class="row"><span class="tag well">Does well</span><p>Answers cite your uploaded sources.</p></div>
-        <div class="row"><span class="tag took">We took</span><p>Every line points to its page, and opens the original PDF.</p></div>
-        <div class="row"><span class="tag changed">We changed</span><p>You act on the idea, not only read or listen.</p></div>
-      </div>
-      <div class="card item">
-        <div class="kind">Steam · early access</div><h3>Paper2Galgame</h3>
-        <div class="row"><span class="tag well">Does well</span><p>A character explains a paper as a visual novel.</p></div>
-        <div class="row"><span class="tag took">We took</span><p>Aya, our visual-novel explainer.</p></div>
-        <div class="row"><span class="tag changed">We changed</span><p>Phone-sized steps, practice right after, and a page for every line.</p></div>
-      </div>
-      <div class="card item">
-        <div class="kind">Web and mobile</div><h3>ahafrog</h3>
-        <div class="row"><span class="tag well">Does well</span><p>A five-minute game from a topic: real mechanics, not quizzes.</p></div>
-        <div class="row"><span class="tag took">We took</span><p>Playground games you win by using the idea.</p></div>
-        <div class="row"><span class="tag changed">We changed</span><p>Built from a reviewed source, and your own paper in Spaces.</p></div>
-      </div>
+    <div class="flow">
+      <div class="card step"><div class="n">1</div><div class="part">Learning map</div>
+        <div class="refs">Duolingo</div><p>Short steps on a path; mistakes come back later.</p></div>
+      <div class="card step"><div class="n">2</div><div class="part">Explainer</div>
+        <div class="refs">Paper2Galgame<br>NotebookLM</div><p>A character walks you through it; every line cites its page.</p></div>
+      <div class="card step"><div class="n">3</div><div class="part">Practice</div>
+        <div class="refs">Detective games<br>EDGameClaw</div><p>The idea becomes an action: sort, order, cross-examine.</p></div>
+      <div class="card step"><div class="n">4</div><div class="part">Playground</div>
+        <div class="refs">ahafrog · Brilliant<br>vibe-knowledge</div><p>Guess first, see it move, then name it; play again with new rules.</p></div>
+      <div class="card step"><div class="n">5</div><div class="part">Review</div>
+        <div class="refs">Anki · Quizlet</div><p>Come back to exactly what you missed.</p></div>
     </div>
+    <div class="foot">We also chose what not to copy: no streak guilt, no one-size quiz shell, no generated code on the phone.</div>
   </section>
 
-  <!-- 4 · game and habit design -->
-  <section class="slide" data-notes="Duolingo: map + short units + mistakes return, but no streak guilt. Brilliant: try first. Detective games: cross-examine → Case. Quizlet/Kahoot/Anki: avoid generic shell, keep review of misses.">
-    <div class="brand">Anything2Game</div>
-    <div class="head">
-      <div class="eyebrow">Game and habit design</div>
-      <h2>How learning feels like a game</h2>
-    </div>
-    <div class="grid g4">
-      <div class="card item">
-        <h3>Duolingo</h3>
-        <div class="row"><span class="tag took">We took</span><p>The path map, short units, and mistakes that come back.</p></div>
-        <div class="row"><span class="tag changed">We changed</span><p>No streak guilt: miss a day, pick up where you left off.</p></div>
-      </div>
-      <div class="card item">
-        <h3>Brilliant</h3>
-        <div class="row"><span class="tag took">We took</span><p>Try first, explain after; one idea per step.</p></div>
-        <div class="row"><span class="tag changed">We changed</span><p>A quick look before each game, then a round with new rules.</p></div>
-      </div>
-      <div class="card item">
-        <h3>Detective games</h3>
-        <div class="row"><span class="tag took">We took</span><p>Cross-examine a statement; a small cost for wrong evidence; hints on how close you are.</p></div>
-        <div class="row"><span class="tag changed">We changed</span><p>The suspect is an AI summary that says too much.</p></div>
-      </div>
-      <div class="card item">
-        <h3>Quizlet · Kahoot · Anki</h3>
-        <div class="row"><span class="tag took">We took</span><p>Review exactly what you missed.</p></div>
-        <div class="row"><span class="tag changed">We changed</span><p>No one-size quiz shell: sort, order and swipe follow the kind of idea.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5 · open source -->
-  <section class="slide" data-notes="EDGameClaw: knowledge = an action; but it outputs code, we keep data + native engine. vibe-knowledge: guess first, contrast, then name it. vibe-knowledge-film: hide the text test.">
-    <div class="brand">Anything2Game</div>
-    <div class="head">
-      <div class="eyebrow">Open-source projects</div>
-      <h2>Generators that make knowledge playable</h2>
-    </div>
-    <div class="grid g3">
-      <div class="card item">
-        <div class="kind">GitHub · yh2072</div><h3>EDGameClaw</h3>
-        <div class="row"><span class="tag took">We took</span><p>Knowledge must become an action: drag, connect, build. Not multiple choice.</p></div>
-        <div class="row"><span class="tag changed">We changed</span><p>It generates code. We send data, played by our own Kotlin engine: checked, safe and offline.</p></div>
-      </div>
-      <div class="card item">
-        <div class="kind">GitHub · andyhuo520</div><h3>vibe-knowledge</h3>
-        <div class="row"><span class="tag took">We took</span><p>Story patterns: guess first, show the contrast, then name the idea.</p></div>
-        <div class="row"><span class="tag changed">We changed</span><p>Turned into the quick-look cards before every game.</p></div>
-      </div>
-      <div class="card item">
-        <div class="kind">GitHub · HeyChengC</div><h3>vibe-knowledge-film</h3>
-        <div class="row"><span class="tag took">We took</span><p>Hide the text: can you still tell what is happening?</p></div>
-        <div class="row"><span class="tag changed">We changed</span><p>The player's move changes the board, so the idea is seen, not told.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6 · our combination -->
+  <!-- 3 · our combination -->
   <section class="slide" data-notes="None of these pieces is new alone. The combination is ours: your reading × mechanic per idea × page for every answer × phone moments.">
     <div class="brand">Anything2Game</div>
     <div class="head">
