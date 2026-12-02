@@ -1,0 +1,123 @@
+Diagram:
+  DefinitionFiles:
+    - Type: URL
+      Url: "https://raw.githubusercontent.com/awslabs/diagram-as-code/main/definitions/definition-for-aws-icons-light.yaml"
+
+  Resources:
+    Canvas:
+      Type: AWS::Diagram::Canvas
+      Direction: vertical
+      Children:
+        - Phone
+        - AWSCloud
+        - Providers
+
+    Phone:
+      Type: AWS::Diagram::Resource
+      Preset: "Mobile client"
+      Title: "Android app (no model key)"
+
+    AWSCloud:
+      Type: AWS::Diagram::Cloud
+      Direction: vertical
+      Preset: AWSCloudNoLogo
+      Title: "AWS (Terraform, not applied)"
+      Align: center
+      Children:
+        - CloudFront
+        - VPC
+        - SupportRow
+
+    CloudFront:
+      Type: AWS::CloudFront
+      Title: "CloudFront + WAF (only public entry)"
+    WAF:
+      Type: AWS::WAFv2
+      Title: "WAF\nrate limit"
+
+    VPC:
+      Type: AWS::EC2::VPC
+      Direction: vertical
+      Children:
+        - ALB
+        - SubnetRow
+    SubnetRow:
+      Type: AWS::Diagram::HorizontalStack
+      Children:
+        - AppSubnet
+        - DbSubnet
+    ALB:
+      Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+      Preset: Application Load Balancer
+      Title: "Internal ALB\n(VPC origin, not public)"
+    AppSubnet:
+      Type: AWS::EC2::Subnet
+      Preset: PublicSubnet
+      Title: "Tasks"
+      Children:
+        - Server
+    Server:
+      Type: AWS::Diagram::Resource
+      Preset: "AWS Fargate"
+      Title: "Fargate: Ktor server\n(accepts ALB only)\nAPI · ingest · jobs\nframes · ask · LLM"
+    DbSubnet:
+      Type: AWS::EC2::Subnet
+      Preset: PrivateSubnet
+      Children:
+        - DB
+    DB:
+      Type: AWS::RDS
+      Title: "RDS PostgreSQL\njobs queue, packages"
+
+    SupportRow:
+      Type: AWS::Diagram::HorizontalStack
+      Children:
+        - WAF
+        - ECR
+        - Secrets
+        - Cognito
+        - Logs
+    ECR:
+      Type: AWS::ECR
+      Title: "ECR\nserver image"
+    Secrets:
+      Type: AWS::SecretsManager
+      Title: "Secrets Manager\nprovider keys"
+    Cognito:
+      Type: AWS::Cognito
+      Title: "Cognito\noptional sign-in"
+    Logs:
+      Type: AWS::CloudWatch
+      Title: "CloudWatch\nlogs, budget"
+
+    Providers:
+      Type: AWS::Diagram::Resource
+      Preset: "Internet alt1"
+      Title: "Model providers (DeepSeek / Qwen /\nGemini / Claude), HTTPS 443 out"
+
+  Links:
+    - Source: Phone
+      SourcePosition: S
+      Target: CloudFront
+      TargetPosition: N
+      TargetArrowHead:
+        Type: Open
+    - Source: CloudFront
+      SourcePosition: S
+      Target: ALB
+      TargetPosition: N
+      TargetArrowHead:
+        Type: Open
+    - Source: ALB
+      SourcePosition: W
+      Target: Server
+      TargetPosition: N
+      Type: orthogonal
+      TargetArrowHead:
+        Type: Open
+    - Source: Server
+      SourcePosition: E
+      Target: DB
+      TargetPosition: W
+      TargetArrowHead:
+        Type: Open
